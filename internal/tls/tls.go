@@ -141,10 +141,7 @@ func tlsOptionsFromProfile(profile configv1.TLSProfileSpec, log logr.Logger) (fu
 		return nil, err
 	}
 
-	profileTLSConfig, unsupported, err := frameworktls.ConfigFromProfileWithError(profile)
-	if err != nil {
-		return nil, fmt.Errorf("building TLS options from profile: %w", err)
-	}
+	profileTLSConfig, unsupported := frameworktls.ConfigFromProfile(profile)
 	if len(unsupported) > 0 {
 		log.Info("TLS profile contains ciphers unsupported by Go", "unsupported", unsupported)
 	}
